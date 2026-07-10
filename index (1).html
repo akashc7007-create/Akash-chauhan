@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boostify Digital — Websites, SEO, Google Ads & Meta Ads</title>
+<meta name="description" content="Boostify Digital builds high-converting websites and runs SEO, Google Ads and Meta Ads that grow your business. Chat with us on WhatsApp for a free audit.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0B0F16;
+    --panel:#131A26;
+    --panel-2:#1A2333;
+    --paper:#EEEBE3;
+    --paper-2:#E4E0D5;
+    --text:#F4F4F1;
+    --ink-text:#161B22;
+    --muted:#93A0B4;
+    --muted-dark:#5B6472;
+    --signal:#FF5B2E;
+    --signal-2:#FF7A50;
+    --growth:#00D9A6;
+    --line:rgba(255,255,255,0.08);
+    --line-dark:rgba(11,15,22,0.1);
+    --radius:14px;
+    --wa-green:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--growth);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--growth);display:inline-block;}
+  section{position:relative;}
+  ::selection{background:var(--signal);color:#fff;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-signal{background:var(--signal);color:#fff;box-shadow:0 8px 24px rgba(255,91,46,.35);}
+  .btn-signal:hover{background:var(--signal-2);box-shadow:0 10px 28px rgba(255,91,46,.45);}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent;}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04);}
+  .btn-dark{background:var(--ink-text);color:#fff;}
+  .btn-dark:hover{background:#000;}
+  .btn-wa{background:var(--wa-green);color:#fff;}
+  .btn-wa:hover{filter:brightness(1.08);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    background:rgba(11,15,22,.72);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;}
+  .logo-mark{
+    width:32px;height:32px;border-radius:9px;
+    background:linear-gradient(135deg,var(--signal),var(--growth));
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:#0B0F16;font-weight:800;
+  }
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:14.5px;color:var(--muted);font-weight:500;transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.25s;}
+  .mobile-menu{
+    display:none;position:fixed;top:64px;left:0;right:0;bottom:0;z-index:190;
+    background:var(--ink);padding:30px 24px;flex-direction:column;gap:22px;
+    border-top:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-size:20px;font-family:'Space Grotesk',sans-serif;font-weight:600;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:168px 0 100px;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,91,46,.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(0,217,166,.14), transparent 60%),
+      var(--ink);
+    position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:linear-gradient(to bottom, black, transparent 75%);
+            mask-image:linear-gradient(to bottom, black, transparent 75%);
+    opacity:.5;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:2;}
+  .hero h1{font-size:52px;line-height:1.06;font-weight:700;margin-bottom:22px;}
+  .hero h1 .hl{color:var(--growth);}
+  .hero p.lead{font-size:17.5px;color:var(--muted);max-width:520px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-trust{display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-trust div{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted-dark);text-transform:uppercase;letter-spacing:.08em;}
+  .hero-trust strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--text);font-weight:700;text-transform:none;letter-spacing:0;}
+
+  /* ---------- Console card (signature element) ---------- */
+  .console{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 24px 22px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .console-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .console-top .dots{display:flex;gap:6px;}
+  .console-top .dots span{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .console-top .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--growth);background:rgba(0,217,166,.1);padding:4px 10px;border-radius:999px;border:1px solid rgba(0,217,166,.25);}
+  .console-chart{width:100%;height:170px;margin-bottom:10px;}
+  #growthPath{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease forwards .3s;}
+  #growthFill{opacity:0;animation:fadeIn 1s ease forwards 1.6s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fadeIn{to{opacity:1;}}
+  .console-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  .console-stats .stat{background:var(--panel-2);border-radius:12px;padding:14px 12px;border:1px solid var(--line);}
+  .console-stats .stat .num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--growth);}
+  .console-stats .stat .lbl{font-size:11px;color:var(--muted);margin-top:4px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* ---------- Marquee / trust strip ---------- */
+  .strip{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;overflow:hidden;}
+  .strip-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 22s linear infinite;width:max-content;}
+  .strip-track span{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted-dark);letter-spacing:.05em;text-transform:uppercase;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Section shells ---------- */
+  .section{padding:110px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:38px;font-weight:700;margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:16.5px;}
+  .light{background:var(--paper);color:var(--ink-text);}
+  .light .muted{color:var(--muted-dark);}
+  .light .section-head p{color:var(--muted-dark);}
+
+  /* ---------- Services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .service-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .service-card:hover{transform:translateY(-6px);border-color:rgba(0,217,166,.4);background:var(--panel-2);}
+  .service-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--signal);letter-spacing:.1em;text-transform:uppercase;}
+  .service-icon{width:46px;height:46px;border-radius:12px;background:rgba(0,217,166,.12);display:flex;align-items:center;justify-content:center;}
+  .service-card h3{font-size:19px;font-weight:600;}
+  .service-card p{font-size:14.5px;color:var(--muted);}
+  .service-card ul{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
+  .service-card ul li{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;}
+  .service-card ul li::before{content:"→";color:var(--growth);flex-shrink:0;}
+
+  /* ---------- Why us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:60px;align-items:start;}
+  .why-list{display:flex;flex-direction:column;gap:0;}
+  .why-item{display:flex;gap:20px;padding:26px 0;border-bottom:1px solid var(--line-dark);}
+  .why-item:first-child{padding-top:0;}
+  .why-num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted-dark);padding-top:4px;}
+  .why-item h4{font-size:18px;margin-bottom:6px;font-weight:600;}
+  .why-item p{color:var(--muted-dark);font-size:14.5px;}
+  .why-panel{
+    background:var(--ink);color:var(--text);border-radius:20px;padding:40px 34px;
+    position:sticky;top:110px;
+  }
+  .why-panel .eyebrow{color:var(--signal);}
+  .why-panel .eyebrow::before{background:var(--signal);}
+  .why-panel h3{font-size:26px;margin-bottom:16px;}
+  .why-panel p{color:var(--muted);font-size:15px;margin-bottom:24px;}
+  .mini-console{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;}
+  .mini-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .mini-row:last-child{border-bottom:none;}
+  .mini-row .v{font-family:'IBM Plex Mono',monospace;color:var(--growth);font-weight:600;}
+
+  /* ---------- Process ---------- */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;}
+  .process::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:1px;background:var(--line-dark);z-index:0;}
+  .process-step{position:relative;z-index:1;}
+  .step-num{
+    width:68px;height:68px;border-radius:50%;background:var(--ink);color:var(--growth);
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;
+    margin-bottom:22px;border:1px solid var(--line-dark);
+  }
+  .process-step h4{font-size:17px;margin-bottom:8px;font-weight:600;}
+  .process-step p{font-size:14px;color:var(--muted-dark);}
+
+  /* ---------- Pricing ---------- */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .price-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 28px;
+    display:flex;flex-direction:column;gap:20px;position:relative;
+  }
+  .price-card.featured{border-color:var(--signal);background:var(--panel-2);}
+  .price-card.featured::before{
+    content:"MOST POPULAR";position:absolute;top:-13px;left:28px;
+    background:var(--signal);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    padding:5px 12px;border-radius:999px;letter-spacing:.08em;
+  }
+  .price-card h3{font-size:20px;font-weight:600;}
+  .price-card .price{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;}
+  .price-card .price span{font-size:14px;color:var(--muted);font-weight:400;font-family:'Inter',sans-serif;}
+  .price-card ul{display:flex;flex-direction:column;gap:11px;flex:1;}
+  .price-card ul li{font-size:13.8px;color:var(--muted);display:flex;gap:9px;}
+  .price-card ul li::before{content:"✓";color:var(--growth);font-weight:700;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{background:var(--paper-2);border-radius:16px;padding:28px;}
+  .testi-card p{font-size:15px;color:var(--ink-text);margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--signal),var(--growth));display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B0F16;font-family:'Space Grotesk',sans-serif;}
+  .testi-who strong{display:block;font-size:14px;}
+  .testi-who span{font-size:12.5px;color:var(--muted-dark);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line-dark);}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;background:none;border:none;cursor:pointer;text-align:left;
+    font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--ink-text);
+  }
+  .faq-q .plus{font-size:22px;font-weight:400;transition:transform .25s;color:var(--signal);flex-shrink:0;margin-left:20px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding-bottom:22px;color:var(--muted-dark);font-size:14.5px;max-width:640px;}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg, #0B0F16, #14202B 60%, #0B0F16);
+    border-radius:24px;padding:60px 50px;margin:0 24px;
+    display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+    border:1px solid var(--line);
+    max-width:1132px;margin-left:auto;margin-right:auto;
+  }
+  .cta-banner h2{font-size:30px;max-width:480px;}
+  .cta-banner .actions{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--panel);border-top:1px solid var(--line);padding:70px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .footer-grid h4{font-size:14px;margin-bottom:18px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  .footer-grid ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-grid ul a, .footer-grid ul span{font-size:14px;color:var(--muted-dark);}
+  .footer-grid ul a:hover{color:var(--text);}
+  .footer-brand p{color:var(--muted-dark);font-size:14px;max-width:280px;margin:16px 0 20px;}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--muted-dark);flex-wrap:wrap;gap:10px;}
+
+  /* ================= WhatsApp Floating Widget ================= */
+  .wa-widget{position:fixed;bottom:26px;right:26px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
+  .wa-panel{
+    width:290px;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);padding:20px;
+    transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;
+    transition:all .25s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .wa-widget.open .wa-panel{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+  .wa-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .wa-panel-head .ico{width:38px;height:38px;border-radius:50%;background:var(--wa-green);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .wa-panel-head strong{font-size:14.5px;display:block;}
+  .wa-panel-head span{font-size:12px;color:var(--muted);}
+
+  .toggle-row{
+    display:flex;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px;position:relative;
+  }
+  .toggle-row button{
+    flex:1;border:none;background:none;color:var(--muted);font-size:13px;font-weight:600;
+    padding:9px 0;border-radius:999px;cursor:pointer;position:relative;z-index:2;transition:color .25s;
+    font-family:'Inter',sans-serif;
+  }
+  .toggle-row button.active{color:#0B0F16;}
+  .toggle-thumb{
+    position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);
+    background:var(--wa-green);border-radius:999px;transition:transform .28s cubic-bezier(.3,.8,.3,1.15);z-index:1;
+  }
+  .toggle-row.msg .toggle-thumb{transform:translateX(100%);background:var(--growth);}
+
+  .wa-number{font-family:'IBM Plex Mono',monospace;font-size:15px;text-align:center;margin-bottom:14px;color:var(--text);letter-spacing:.03em;}
+  .wa-action-btn{
+    width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:14.5px;
+    color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s;
+  }
+  .wa-action-btn:hover{filter:brightness(1.08);}
+  .wa-action-btn.call-mode{background:var(--growth);color:#0B0F16;}
+  .wa-action-btn.msg-mode{background:var(--wa-green);}
+  .wa-hint{font-size:11.5px;color:var(--muted-dark);text-align:center;margin-top:10px;}
+
+  .wa-fab{
+    width:62px;height:62px;border-radius:50%;background:var(--wa-green);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);
+    position:relative;flex-shrink:0;
+  }
+  .wa-fab::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa-green);
+    animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.7);opacity:0;}}
+  .wa-fab svg{width:30px;height:30px;position:relative;z-index:2;}
+  .wa-fab .x-icon{display:none;}
+  .wa-widget.open .wa-fab .wa-icon{display:none;}
+  .wa-widget.open .wa-fab .x-icon{display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding-top:130px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .why-panel{position:static;}
+    .process{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .process::before{display:none;}
+    .pricing-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto;}
+    .testi-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .hero h1{font-size:36px;}
+    .hero p.lead{font-size:15.5px;}
+    .section{padding:70px 0;}
+    .section-head h2{font-size:28px;}
+    .services-grid{grid-template-columns:1fr;}
+    .process{grid-template-columns:1fr;}
+    .cta-banner{padding:38px 26px;flex-direction:column;text-align:center;}
+    .cta-banner h2{font-size:24px;}
+    .cta-banner .actions{justify-content:center;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .wa-panel{width:calc(100vw - 52px);}
+    .console-stats{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="logo-mark">B</span>Boostify Digital</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+      <a href="#contact" class="btn btn-signal">Get Free Audit</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="btn btn-signal" style="margin-top:10px;">Get Free Audit</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Website · SEO · Google Ads · Meta Ads</div>
+        <h1>We build websites, then make sure <span class="hl">people actually find them.</span></h1>
+        <p class="lead">Boostify Digital designs high-converting websites and runs the SEO, Google Ads and Meta Ads campaigns that bring real customers to your door. One team, one dashboard, real numbers.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-signal">Get a Free Growth Audit</a>
+          <a href="https://wa.me/919026468529?text=Hi%20Boostify%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services" target="_blank" rel="noopener" class="btn btn-wa">Chat on WhatsApp</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>180+</strong>Websites Launched</div>
+          <div><strong>4.2x</strong>Avg. ROAS on Ads</div>
+          <div><strong>92%</strong>Clients Renew Yearly</div>
+        </div>
+      </div>
+
+      <div class="console">
+        <div class="console-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="tag mono">● LIVE — CLIENT DASHBOARD</div>
+        </div>
+        <svg class="console-chart" viewBox="0 0 400 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="150" x2="400" y2="150" stroke="var(--line)" stroke-width="1"/>
+          <line x1="0" y1="100" x2="400" y2="100" stroke="var(--line)" stroke-width="1"/>
+          <line x1="0" y1="50" x2="400" y2="50" stroke="var(--line)" stroke-width="1"/>
+          <path id="growthFill" d="M0,140 C40,138 60,120 90,118 C130,115 150,90 190,80 C230,70 250,60 290,45 C330,32 360,20 400,10 L400,170 L0,170 Z" fill="url(#gradFill)"/>
+          <path id="growthPath" d="M0,140 C40,138 60,120 90,118 C130,115 150,90 190,80 C230,70 250,60 290,45 C330,32 360,20 400,10" stroke="#00D9A6" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="400" cy="10" r="5" fill="#00D9A6"/>
+          <defs>
+            <linearGradient id="gradFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00D9A6" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#00D9A6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="console-stats">
+          <div class="stat"><div class="num" data-count="240">0</div><div class="lbl">Traffic %</div></div>
+          <div class="stat"><div class="num" data-count="180">0</div><div class="lbl">Leads %</div></div>
+          <div class="stat"><div class="num" data-count="4.2">0</div><div class="lbl">ROAS ×</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-track">
+      <span>Website Design</span><span>Search Engine Optimization</span><span>Google Ads</span><span>Meta Ads</span><span>Conversion Tracking</span><span>Local SEO</span>
+      <span>Website Design</span><span>Search Engine Optimization</span><span>Google Ads</span><span>Meta Ads</span><span>Conversion Tracking</span><span>Local SEO</span>
+    </div>
+  </div>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we do</div>
+        <h2>Four services. One growth engine.</h2>
+        <p>Every service is built to feed the next — a fast website converts the traffic that SEO and ads bring in.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="#00D9A6" stroke-width="1.6"/><path d="M3 9H21" stroke="#00D9A6" stroke-width="1.6"/><circle cx="6" cy="6.5" r="0.8" fill="#00D9A6"/></svg>
+          </div>
+          <div class="service-tag">Web</div>
+          <h3>Website Design & Development</h3>
+          <p>Fast, mobile-first websites built to convert visitors into leads and sales.</p>
+          <ul>
+            <li>Custom design, no generic templates</li>
+            <li>Mobile & speed optimized</li>
+            <li>Built-in lead capture forms</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#00D9A6" stroke-width="1.6"/><path d="M20 20L16 16" stroke="#00D9A6" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="service-tag">SEO</div>
+          <h3>Search Engine Optimization</h3>
+          <p>Rank higher on Google for the keywords your customers are actually searching.</p>
+          <ul>
+            <li>Keyword & competitor research</li>
+            <li>On-page + technical SEO</li>
+            <li>Monthly ranking reports</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20L10 6L14 15L18 8L20 20" stroke="#00D9A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="service-tag">Ads</div>
+          <h3>Google Ads Management</h3>
+          <p>Search, Shopping & YouTube campaigns tuned for cost-per-lead, not just clicks.</p>
+          <ul>
+            <li>Search & Shopping campaigns</li>
+            <li>Conversion tracking setup</li>
+            <li>Weekly bid optimization</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#00D9A6" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="#00D9A6" stroke-width="1.6"/><circle cx="16.6" cy="7.4" r="0.9" fill="#00D9A6"/></svg>
+          </div>
+          <div class="service-tag">Ads</div>
+          <h3>Meta Ads (Facebook & Instagram)</h3>
+          <p>Scroll-stopping creatives and precise targeting that turn feed views into buyers.</p>
+          <ul>
+            <li>Ad creative + copywriting</li>
+            <li>Audience & retargeting setup</li>
+            <li>Real-time performance dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY US ===================== -->
+  <section class="section light" id="why">
+    <div class="wrap why-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:10px;">
+          <div class="eyebrow" style="color:var(--signal);">Why Boostify</div>
+          <h2>Built for owners who want numbers, not noise.</h2>
+        </div>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-num mono">01</div>
+            <div><h4>Real reporting, every month</h4><p>You get a plain-language report — traffic, leads, cost per lead — not a wall of jargon.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num mono">02</div>
+            <div><h4>One team for site + SEO + ads</h4><p>No handoffs between agencies. Your website, SEO and ad campaigns are managed together.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num mono">03</div>
+            <div><h4>WhatsApp support, always on</h4><p>Message us directly — no ticket systems, no waiting on hold.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-num mono">04</div>
+            <div><h4>No lock-in contracts</h4><p>Month-to-month plans. We keep your business by performing, not by contract clauses.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-panel">
+        <div class="eyebrow">Sample results</div>
+        <h3>What one client saw in 90 days</h3>
+        <p>A local retail client after launching website + SEO + Meta Ads together.</p>
+        <div class="mini-console">
+          <div class="mini-row"><span>Organic traffic</span><span class="v">+212%</span></div>
+          <div class="mini-row"><span>Google Ads leads</span><span class="v">+164%</span></div>
+          <div class="mini-row"><span>Cost per lead</span><span class="v">−38%</span></div>
+          <div class="mini-row"><span>Instagram inquiries</span><span class="v">+310%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How we work</div>
+        <h2>From first call to first sale.</h2>
+        <p>A straightforward four-step process — every project follows the same order.</p>
+      </div>
+      <div class="process">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <h4>Discover</h4>
+          <p>We learn your business, customers and current numbers on a free call.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <h4>Strategy</h4>
+          <p>We map out the website, SEO keywords and ad channels that fit your goals.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <h4>Build & Launch</h4>
+          <p>Website goes live, SEO foundations are set, and ad campaigns go out.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <h4>Optimize & Report</h4>
+          <p>Weekly tuning, monthly reporting, and a WhatsApp line for questions anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="section" id="pricing" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Packages</div>
+        <h2>Simple pricing, no hidden add-ons.</h2>
+        <p>Pick a starting point — every plan can grow as your business does.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">₹9,999<span>/one-time</span></div>
+          <ul>
+            <li>5-page responsive website</li>
+            <li>Basic on-page SEO setup</li>
+            <li>Contact & WhatsApp integration</li>
+            <li>1 round of revisions</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" style="border-color:var(--line);">Choose Starter</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Growth</h3>
+          <div class="price">₹24,999<span>/month</span></div>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Full SEO (on-page + technical)</li>
+            <li>Google Ads management</li>
+            <li>Monthly performance report</li>
+            <li>Priority WhatsApp support</li>
+          </ul>
+          <a href="#contact" class="btn btn-signal">Choose Growth</a>
+        </div>
+        <div class="price-card">
+          <h3>Scale</h3>
+          <div class="price">₹44,999<span>/month</span></div>
+          <ul>
+            <li>Everything in Growth</li>
+            <li>Meta Ads (Facebook + Instagram)</li>
+            <li>Landing page A/B testing</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost" style="border-color:var(--line);">Choose Scale</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="color:var(--signal);">Client feedback</div>
+        <h2>What business owners say.</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"Our new website paid for itself in the first month through Google Ads leads. The reporting is easy to understand — no confusing jargon."</p>
+          <div class="testi-who"><div class="testi-avatar">R</div><div><strong>Rohit Sharma</strong><span>Owner, Interior Studio</span></div></div>
+        </div>
+        <div class="testi-card">
+          <p>"They handle our website, SEO and Instagram ads together. Inquiries have tripled and we finally have one team to call instead of three."</p>
+          <div class="testi-who"><div class="testi-avatar">P</div><div><strong>Priya Nair</strong><span>Founder, Boutique Label</span></div></div>
+        </div>
+        <div class="testi-card">
+          <p>"Fast replies on WhatsApp whenever we have a question. Our cost per lead dropped nearly 40% within two months of switching."</p>
+          <div class="testi-who"><div class="testi-avatar">A</div><div><strong>Anil Kumar</strong><span>Director, Kumar Electronics</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Questions</div>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How long does a website take to launch?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Most business websites launch within 10–14 days once we have your content and branding details.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you require long-term contracts?<span class="plus">+</span></button>
+          <div class="faq-a"><p>No. All service plans run month-to-month. You can pause or cancel with notice at any time.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I start with just SEO or just ads?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes — every service can be taken individually, though most clients see the best results combining website, SEO and ads together.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I contact the team directly?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Use the WhatsApp button in the corner of this page to call or message us directly — no forms required.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA BANNER ===================== -->
+  <section style="padding:0 0 110px;">
+    <div class="cta-banner" id="contact">
+      <h2>Ready to get more customers from your website?</h2>
+      <div class="actions">
+        <a href="https://wa.me/919026468529?text=Hi%20Boostify%2C%20I%27d%20like%20a%20free%20growth%20audit" target="_blank" rel="noopener" class="btn btn-wa">Message on WhatsApp</a>
+        <a href="tel:+919026468529" class="btn btn-ghost">Call +91 90264 68529</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark">B</span>Boostify Digital</a>
+        <p>Websites, SEO, Google Ads and Meta Ads for small and growing businesses.</p>
+        <a href="https://wa.me/919026468529" target="_blank" rel="noopener" class="btn btn-wa" style="padding:10px 18px;font-size:13.5px;">WhatsApp Us</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Google Ads</a></li>
+          <li><a href="#services">Meta Ads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span>Call: +91 90264 68529</span></li>
+          <li><span>WhatsApp: +91 90264 68529</span></li>
+          <li><span>Mon–Sat, 10AM–7PM IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Boostify Digital. All rights reserved.</span>
+      <span>Made for businesses that want real growth, not vanity metrics.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLOATING WIDGET ===================== -->
+<div class="wa-widget" id="waWidget">
+  <div class="wa-panel" id="waPanel">
+    <div class="wa-panel-head">
+      <div class="ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 13.85 2.5 15.58 3.38 17.06L2 22L7.06 20.65C8.5 21.5 10.19 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white"/></svg>
+      </div>
+      <div>
+        <strong>Boostify Digital</strong>
+        <span>Usually replies within minutes</span>
+      </div>
+    </div>
+
+    <div class="toggle-row" id="toggleRow">
+      <button type="button" id="callTab" class="active">Call</button>
+      <button type="button" id="msgTab">Message</button>
+      <div class="toggle-thumb"></div>
+    </div>
+
+    <div class="wa-number mono">+91 90264 68529</div>
+
+    <button class="wa-action-btn call-mode" id="waActionBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 14.9C17.7 15.3 19 15.5 20.3 15.5C20.9 15.5 21.3 15.9 21.3 16.5V20.3C21.3 20.9 20.9 21.3 20.3 21.3C10.2 21.3 2 13.1 2 3C2 2.4 2.4 2 3 2H6.8C7.4 2 7.8 2.4 7.8 3C7.8 4.3 8 5.6 8.4 6.8C8.5 7.2 8.4 7.6 8.1 7.9L6.6 10.8Z" fill="currentColor"/></svg>
+      <span id="waActionLabel">Call Now</span>
+    </button>
+    <div class="wa-hint">Tap to open your phone or WhatsApp app</div>
+  </div>
+
+  <button class="wa-fab" id="waFab" aria-label="Contact us on WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 13.85 2.5 15.58 3.38 17.06L2 22L7.06 20.65C8.5 21.5 10.19 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white"/></svg>
+    <svg class="x-icon" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Mobile menu */
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* Animated counters */
+  const counters = document.querySelectorAll('.console-stats .num');
+  let counted = false;
+  const runCounters = () => {
+    if (counted) return;
+    counted = true;
+    counters.forEach(el => {
+      const target = parseFloat(el.getAttribute('data-count'));
+      const isDecimal = target % 1 !== 0;
+      const duration = 1400;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = target * eased;
+        el.textContent = (isDecimal ? value.toFixed(1) : Math.round(value)) + (target >= 100 ? '%' : '×');
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = (isDecimal ? target.toFixed(1) : target) + (target >= 100 ? '%' : '×');
+      };
+      requestAnimationFrame(step);
+    });
+  };
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) runCounters(); });
+  }, { threshold: 0.4 });
+  heroObserver.observe(document.querySelector('.console'));
+
+  /* ---------------- WhatsApp Widget ---------------- */
+  const PHONE_INTL = '919026468529';      // for wa.me and tel:
+  const WA_MESSAGE = encodeURIComponent("Hi Boostify, I'd like to know more about your services.");
+
+  const waWidget = document.getElementById('waWidget');
+  const waFab = document.getElementById('waFab');
+  const callTab = document.getElementById('callTab');
+  const msgTab = document.getElementById('msgTab');
+  const toggleRow = document.getElementById('toggleRow');
+  const waActionBtn = document.getElementById('waActionBtn');
+  const waActionLabel = document.getElementById('waActionLabel');
+
+  let mode = 'call'; // 'call' | 'message'
+
+  function updateActionButton() {
+    if (mode === 'call') {
+      callTab.classList.add('active');
+      msgTab.classList.remove('active');
+      toggleRow.classList.remove('msg');
+      waActionBtn.classList.remove('msg-mode');
+      waActionBtn.classList.add('call-mode');
+      waActionLabel.textContent = 'Call Now';
+    } else {
+      msgTab.classList.add('active');
+      callTab.classList.remove('active');
+      toggleRow.classList.add('msg');
+      waActionBtn.classList.remove('call-mode');
+      waActionBtn.classList.add('msg-mode');
+      waActionLabel.textContent = 'Message on WhatsApp';
+    }
+  }
+
+  callTab.addEventListener('click', () => { mode = 'call'; updateActionButton(); });
+  msgTab.addEventListener('click', () => { mode = 'message'; updateActionButton(); });
+
+  waActionBtn.addEventListener('click', () => {
+    if (mode === 'call') {
+      window.location.href = 'tel:+' + PHONE_INTL;
+    } else {
+      window.open('https://wa.me/' + PHONE_INTL + '?text=' + WA_MESSAGE, '_blank', 'noopener');
+    }
+  });
+
+  waFab.addEventListener('click', () => {
+    waWidget.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (waWidget.classList.contains('open') && !waWidget.contains(e.target)) {
+      waWidget.classList.remove('open');
+    }
+  });
+
+  updateActionButton();
+</script>
+
+</body>
+</html>
